@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mis Coquitas 2027</title>
+<meta name="claude:search" content="Contador personal de Coca-Colas durante 2027. Se elige normal o cero y el tamaño, se anota cada una, y hay estadísticas por día y por mes más un resumen anual tipo wrapped.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+/* app de dos pestañas: el color de acento sigue al tipo elegido */
+:root{--bg:#f4f4f6;--fg:#17171a;--soft:#696970;--card:#fff;--line:#e3e3e8;--red:#d9141c;--zero:#17171a;--onzero:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--fg:#f4f4f6;--soft:#a0a0a8;--card:#1b1b1f;--line:#303036;--red:#f0343c;--zero:#e8e8ec;--onzero:#111;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f11;--fg:#f4f4f6;--soft:#a0a0a8;--card:#1b1b1f;--line:#303036;--red:#f0343c;--zero:#e8e8ec;--onzero:#111;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.4 Outfit,system-ui,sans-serif;--acc:var(--red);--onacc:#fff}
+body[data-t="z"]{--acc:var(--zero);--onacc:var(--onzero)}
+main{max-width:440px;margin:auto;padding-block:18px 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:14px}
+h1{margin:0;text-wrap:balance;font-size:1.35rem;font-weight:800}h2{margin:0;font-size:1rem;font-weight:600}
+p{margin:0}.soft{color:var(--soft);font-size:.9rem}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--acc);color:var(--onacc);border-radius:24px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hero b{font-size:4.5rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:8px}.two{grid-template-columns:1fr 1fr}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc);font-weight:600}
+#types button[aria-pressed="true"]{background:var(--acc);color:var(--onacc)}
+#kinds button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.85rem;padding:10px 4px}
+#kinds svg{width:30px;height:42px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#add{background:var(--acc);color:var(--onacc);border:0;padding:17px;font-size:1.15rem;font-weight:800;border-radius:18px}
+.card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.num{display:block;font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.head button{padding:4px 12px}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;height:150px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;font-size:.75rem;color:var(--soft);min-width:0}
+.bars i{display:block}.bars .n{background:var(--red)}.bars .z{background:var(--zero)}
+.key{display:flex;gap:14px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--red);margin-right:6px}.key span+span::before{background:var(--zero)}
+input{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;max-width:100%;min-width:0}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#cal span{font-size:.75rem;color:var(--soft)}
+#cal button{position:relative;aspect-ratio:3/4;padding:0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.9rem;line-height:1.1}
+#cal button small{color:var(--red);font-weight:800}
+#cal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cal img~b,#cal img~small{position:relative;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}
+#pics{display:flex;flex-direction:column;gap:10px}
+#pics img{display:block;width:100%;border-radius:14px}
+#pics button{width:100%;margin-top:6px;padding:6px;font-size:.9rem}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;gap:2px;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+nav button{flex:1;min-width:0;max-width:160px;border:0;background:transparent;padding:10px 0;font-size:.85rem}
+#go{color:var(--red);font-weight:800}
+nav [aria-pressed="true"]{box-shadow:none;background:var(--bg)}
+#w{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px));text-align:center;overflow:auto}
+#w button{background:transparent;border-color:#fff;color:#fff}
+#prog{display:flex;gap:4px}#prog i{flex:1;height:4px;border-radius:2px;background:#fff5}#prog i.on{background:#fff}
+#slide{margin:auto;display:flex;flex-direction:column;gap:14px;max-width:420px;padding:16px 0;align-items:center}
+#slide .big{font-size:clamp(3rem,17vw,6rem);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+#slide p{font-size:1.2rem}
+#slide .big{animation:boom .7s .35s both cubic-bezier(.2,1.6,.4,1)}
+#slide .emo{font-size:5.5rem;line-height:1.1;animation:wob 1.6s ease-in-out infinite}
+#slide .a{animation:up .5s both}
+#slide .c{animation:up .5s .8s both}
+#slide .joke{font-size:1.05rem;background:#0004;border-radius:16px;padding:12px 16px;animation:up .5s 1.5s both}
+#w{transition:background .5s}
+#w>*{position:relative;z-index:1}
+#w>#fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#fx i{position:absolute;bottom:-40px;border:2px solid #fff6;border-radius:50%;animation:rise linear infinite}
+#fx b{position:absolute;top:-20px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes boom{from{opacity:0;transform:scale(.2) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.15)}}
+@keyframes rise{to{transform:translate(20px,-115vh)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){#w *{animation:none!important;transition:none}#fx{display:none}}
+#slide .poster{width:auto;max-width:100%;max-height:calc(100vh - 230px);margin:auto;border-radius:18px;animation:boom .7s both cubic-bezier(.2,1.6,.4,1)}
+.nav{display:flex;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="h">Anotar - Mis Coquitas 2027</h1></header>
+
+  <section id="tabC">
+    <div class="hero"><div><b id="total">–</b><p>en el año</p></div><p><span id="today">–</span> hoy</p></div>
+    <h2>1. ¿Cuál?</h2>
+    <div class="grid two" id="types" role="group" aria-label="Tipo"></div>
+    <h2>2. ¿En qué?</h2>
+    <div class="grid four" id="kinds" role="group" aria-label="Envase"></div>
+    <div class="grid three" id="oz" role="group" aria-label="Tamaño de botella"></div>
+    <button id="add" disabled>Anotar</button>
+    <p class="soft" id="msg" role="status">Cargando tu contador…</p>
+    <button id="photo" hidden>📷 Añadir foto de hoy</button>
+    <p class="soft" id="pmsg" role="status" hidden></p>
+    <input type="file" id="file" accept="image/*" hidden>
+    <button id="undo" disabled>Quitar la última</button>
+    <details><summary class="soft">¿Se te olvidó anotar una?</summary>
+      <p class="soft" style="margin:8px 0">Se anota con el tipo y tamaño elegidos arriba.</p>
+      <div class="grid"><input type="datetime-local" id="when" aria-label="Fecha y hora"><button id="addpast" disabled>Anotarla</button></div>
+    </details>
+  </section>
+
+  <section id="tabK" hidden>
+    <div class="card">
+      <div class="head"><button id="mprev" aria-label="Mes anterior">‹</button><h2 id="mtitle"></h2><button id="mnext" aria-label="Mes siguiente">›</button></div>
+      <div id="cal"></div>
+    </div>
+    <div class="card"><h2 id="dtitle"></h2><p class="soft" id="dinfo"></p><div id="pics"></div><button id="dphoto" hidden>📷 Añadir foto a este día</button><p class="soft" id="dmsg" role="status" hidden></p></div>
+  </section>
+
+  <section id="tabS" hidden>
+    <div class="grid three">
+      <div class="card"><span class="num" id="sn">0</span><span class="soft">normal</span></div>
+      <div class="card"><span class="num" id="sz">0</span><span class="soft">cero</span></div>
+      <div class="card"><span class="num" id="sl">0</span><span class="soft">litros</span></div>
+    </div>
+    <div class="card">
+      <div class="head"><button id="wprev" aria-label="Semana anterior">‹</button><h2 id="wtitle">Por día</h2><button id="wnext" aria-label="Semana siguiente">›</button></div>
+      <div class="bars" id="week"></div>
+    </div>
+    <div class="card"><h2>Por mes</h2><div class="bars" id="months"></div></div>
+    <p class="soft key"><span>Normal</span><span>Cero</span></p>
+  </section>
+</main>
+<nav aria-label="Pestañas"><button id="navC" aria-pressed="true">Anotar</button><button id="navK" aria-pressed="false">Calendario</button><button id="navS" aria-pressed="false">Estadísticas</button><button id="go">✨ Wrapped</button></nav>
+<div id="w" hidden role="dialog" aria-label="Wrapped">
+  <div id="fx" aria-hidden="true"></div>
+  <div id="prog"></div>
+  <p style="margin-top:10px;font-weight:800">Wrapped - Mis Coquitas 2027</p>
+  <div id="slide" aria-live="polite"></div>
+  <div class="nav"><button id="prev">Atrás</button><button id="close">Cerrar</button><button id="next">Siguiente</button></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(t,txt,cls)=>{const x=document.createElement(t);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const year=()=>Math.min(new Date().getFullYear(),2027);
+const MONTHS="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+const WD="domingo lunes martes miércoles jueves viernes sábado".split(" ");
+const TYPES={n:"Normal",z:"Cero"};
+const KINDS={vaso:["Vaso",355,'<path d="M5 8h20l-3 32H8z"/><path d="M6.5 18h17"/>'],lata:["Lata",355,'<path d="M6 8l3-4h12l3 4v30l-3 4H9l-3-4z"/><path d="M6 8h18M6 38h18"/>'],mini:["Mini lata",222,'<path d="M8 18l2-3h10l2 3v21l-2 3H10l-2-3z"/><path d="M8 18h14"/>'],botella:["Botella",0,'<path d="M12 2h6v9c0 4 5 6 5 12v17l-2 2H9l-2-2V23c0-6 5-8 5-12z"/><path d="M7 26h16M7 34h16"/>']};
+const OZ=[[237,"8 oz"],[355,"12 oz"],[400,"13.5 oz"],[473,"16 oz"],[591,"20 oz"],[1000,"1 litro"],[1250,"1.25 litros"],[2000,"2 litros"],[3000,"3 litros"]];
+
+let sel={t:"n",c:"lata",b:591};
+try{const s=JSON.parse(localStorage.getItem("sel"));if(s&&TYPES[s.t]&&KINDS[s.c]&&OZ.some(o=>o[0]===s.b))sel=s}catch(e){}
+let days={},col=null,ready=false,weekOff=0,dl=null,assets=null;
+let pics={},mes=0,sel_day=null,target=null,mesSet=false;
+const dirty={},chain={};
+
+const pick=(k,v)=>{sel[k]=v;try{localStorage.setItem("sel",JSON.stringify(sel))}catch(e){}paintSel()};
+Object.entries(TYPES).forEach(([v,n])=>{const b=el("button",n==="Normal"?"Normal (original)":"Cero (sin azúcar)");b.dataset.v=v;b.onclick=()=>pick("t",v);$("types").append(b)});
+Object.entries(KINDS).forEach(([v,[n,,path]])=>{const b=el("button");b.innerHTML='<svg viewBox="0 0 30 44" aria-hidden="true">'+path+'</svg>';b.append(el("span",n));b.dataset.v=v;b.onclick=()=>pick("c",v);$("kinds").append(b)});
+OZ.forEach(([v,n])=>{const b=el("button",n);b.dataset.v=v;b.onclick=()=>pick("b",v);$("oz").append(b)});
+const selMl=()=>sel.c==="botella"?sel.b:KINDS[sel.c][1];
+const label=()=>TYPES[sel.t].toLowerCase()+", "+(sel.c==="botella"?"botella de "+OZ.find(o=>o[0]===sel.b)[1]:KINDS[sel.c][0].toLowerCase());
+function paintSel(){
+  document.body.dataset.t=sel.t;
+  [["types",sel.t],["kinds",sel.c],["oz",String(sel.b)]].forEach(([id,v])=>[...$(id).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)));
+  $("oz").hidden=sel.c!=="botella";
+  $("add").textContent="Anotar "+label();
+}
+
+/* lo anotado con la versión anterior no tiene tipo: cuenta como normal */
+const entries=()=>Object.entries(days).filter(([k])=>k.startsWith(year()+"-")).flatMap(([k,l])=>l.map(e=>({...e,k,t:e.t||"n"}))).sort((a,b)=>a.k.localeCompare(b.k)||a.m-b.m);
+const liters=l=>(l.reduce((s,e)=>s+e.ml,0)/1000).toLocaleString("es",{maximumFractionDigits:1});
+
+function chart(node,cols){
+  const max=Math.max(1,...cols.map(c=>c[1].length));
+  node.replaceChildren(...cols.map(([name,list,aria])=>{
+    const d=el("div");d.setAttribute("aria-label",aria+": "+list.length);
+    d.append(el("span",String(list.length)));
+    ["z","n"].forEach(t=>{const i=el("i",undefined,t);i.style.height=(list.filter(e=>e.t===t).length/max*100)+"px";d.append(i)});
+    d.append(el("span",name));return d;
+  }));
+}
+function render(){
+  const now=new Date(),y=year(),all=entries();
+  if(!ready)return;
+  const t=key(now);
+  $("total").textContent=all.length;
+  $("today").textContent=all.filter(e=>e.k===t).length;
+  $("add").disabled=now.getFullYear()>2027;$("addpast").disabled=false;$("undo").disabled=!all.length;
+  $("sn").textContent=all.filter(e=>e.t==="n").length;
+  $("sz").textContent=all.filter(e=>e.t==="z").length;
+  $("sl").textContent=liters(all);
+  /* semana de lunes a domingo */
+  const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7+weekOff*7);
+  const week=[...Array(7)].map((_,i)=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i));
+  const short=d=>d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3);
+  $("wtitle").textContent=weekOff?short(week[0])+" al "+short(week[6]):"Esta semana";
+  $("wnext").disabled=weekOff>=0;
+  chart($("week"),week.map(d=>[WD[d.getDay()].slice(0,2),(days[key(d)]||[]).map(e=>({t:e.t||"n"})),short(d)]));
+  calendar();
+  chart($("months"),MONTHS.map((m,i)=>[m[0].toUpperCase(),all.filter(e=>+e.k.slice(5,7)===i+1),m]));
+}
+
+function save(k){
+  if(!col){try{localStorage.setItem("days",JSON.stringify(days));localStorage.setItem("pics",JSON.stringify(pics))}catch(e){}return}
+  dirty[k]=(dirty[k]||0)+1;
+  chain[k]=(chain[k]||Promise.resolve()).then(()=>col.doc(k).set({l:days[k]||[],f:pics[k]||[]}))
+    .then(()=>{},()=>{$("msg").textContent="No se pudo guardar el último cambio. Revisa tu conexión y vuelve a anotarlo."})
+    .finally(()=>{dirty[k]--});
+}
+function add(d){
+  const k=key(d);
+  days[k]=[...(days[k]||[]),{m:d.getHours()*60+d.getMinutes(),ml:selMl(),t:sel.t,c:sel.c}];
+  $("msg").textContent="Anotada: "+label()+" ("+d.getDate()+" de "+MONTHS[d.getMonth()]+")";save(k);render();
+}
+$("add").onclick=()=>{if(ready)add(new Date())};
+$("undo").onclick=()=>{
+  const last=entries().pop();if(!last)return;
+  const l=[...days[last.k]];
+  /* la de hora más tarde; si empatan, la anotada de último */
+  const i=l.map(e=>e.m).lastIndexOf(last.m);l.splice(i,1);
+  days[last.k]=l;$("msg").textContent="Quitada la última";save(last.k);render();
+};
+$("addpast").onclick=()=>{
+  const d=new Date($("when").value);
+  if(!ready)return;
+  if(isNaN(d)||d>new Date()||d.getFullYear()!==year()){$("msg").textContent="Elige una fecha de "+year()+" que ya haya pasado.";return}
+  add(d);
+};
+const tab=id=>{$("h").textContent={C:"Anotar",S:"Estadísticas",K:"Calendario"}[id]+" - Mis Coquitas 2027";["C","S","K"].forEach(x=>{$("tab"+x).hidden=x!==id;$("nav"+x).setAttribute("aria-pressed",x===id)});scrollTo(0,0)};
+["C","S","K"].forEach(x=>$("nav"+x).onclick=()=>tab(x));
+
+/* calendario y fotos */
+const urls={};
+const src=id=>urls[id]||"";
+/* las fotos se guardan en IndexedDB de este navegador */
+async function localPhotos(){
+  const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+  const open=indexedDB.open("coquitas",1);
+  open.onupgradeneeded=()=>open.result.createObjectStore("fotos");
+  const idb=await req(open);
+  const store=()=>idb.transaction("fotos","readwrite").objectStore("fotos");
+  const ids=await req(store().getAllKeys()),blobs=await req(store().getAll());
+  ids.forEach((id,i)=>urls[id]=URL.createObjectURL(blobs[i]));
+  return{
+    upload:async blob=>{const id="f"+Date.now();await req(store().put(blob,id));urls[id]=URL.createObjectURL(blob);return{id}},
+    delete:id=>req(store().delete(id))
+  };
+}
+const parse=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const nice=d=>WD[d.getDay()]+" "+d.getDate()+" de "+MONTHS[d.getMonth()];
+function calendar(){
+  const now=new Date(),y=year();
+  if(!mesSet){mes=now.getFullYear()>y?11:now.getMonth();sel_day=key(now.getFullYear()>y?new Date(y,11,31):now);mesSet=true}
+  $("mtitle").textContent=MONTHS[mes][0].toUpperCase()+MONTHS[mes].slice(1)+" "+y;
+  $("mprev").disabled=mes===0;$("mnext").disabled=mes===11;
+  const cells=["lu","ma","mi","ju","vi","sá","do"].map(x=>el("span",x));
+  for(let i=(new Date(y,mes,1).getDay()+6)%7;i>0;i--)cells.push(el("span",""));
+  for(let n=1;n<=new Date(y,mes+1,0).getDate();n++){
+    const d=new Date(y,mes,n),k=key(d),count=(days[k]||[]).length,f=pics[k]||[];
+    const b=el("button");
+    if(f.length){const i=el("img");i.src=src(f[0]);i.alt="";b.append(i)}
+    b.append(el("b",String(n)));
+    if(count)b.append(el("small","×"+count));
+    b.setAttribute("aria-label",nice(d)+": "+pl(count,"coquita","coquitas")+", "+pl(f.length,"foto","fotos"));
+    b.setAttribute("aria-pressed",k===sel_day);
+    b.disabled=d>now;
+    b.onclick=()=>{sel_day=k;$("dmsg").hidden=true;calendar()};
+    cells.push(b);
+  }
+  $("cal").replaceChildren(...cells);
+  detail();
+}
+function detail(){
+  const k=sel_day,list=days[k]||[],f=pics[k]||[],z=list.filter(e=>e.t==="z").length;
+  $("dtitle").textContent=nice(parse(k));
+  $("dinfo").textContent=(list.length?pl(list.length,"coquita","coquitas")+": "+(list.length-z)+" normal, "+z+" cero":"Sin coquitas anotadas")+(f.length?"":". Sin fotos.");
+  /* no recrear las fotos si no cambiaron */
+  const sig=k+f.join();
+  if($("pics").dataset.sig===sig)return;
+  $("pics").dataset.sig=sig;
+  $("pics").replaceChildren(...f.map(id=>{
+    const box=el("div"),i=el("img"),x=el("button","Borrar foto");
+    i.src=src(id);i.alt="Foto del "+nice(parse(k));
+    let armed=false;
+    x.onclick=()=>{
+      if(!armed){armed=true;x.textContent="Toca otra vez para borrarla";return}
+      pics[k]=(pics[k]||[]).filter(v=>v!==id);save(k);render();
+      (chain[k]||Promise.resolve()).then(()=>assets&&assets.delete(id)).catch(()=>{});
+    };
+    box.append(i,x);return box;
+  }));
+}
+$("mprev").onclick=()=>{mes--;calendar()};$("mnext").onclick=()=>{mes++;calendar()};
+
+/* achica la foto antes de subirla */
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const k=Math.min(1,1280/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error()),"image/jpeg",.82));
+  }finally{URL.revokeObjectURL(url)}
+}
+const choose=(day,msg)=>{target={day,msg};$("file").value="";$("file").click()};
+$("photo").onclick=()=>choose(key(new Date()),$("pmsg"));
+$("dphoto").onclick=()=>choose(sel_day,$("dmsg"));
+$("file").onchange=async()=>{
+  const file=$("file").files[0];if(!file||!target||!ready||!assets)return;
+  const {day,msg}=target;
+  const say=t=>{msg.hidden=false;msg.textContent=t};
+  say("Subiendo foto…");$("photo").disabled=$("dphoto").disabled=true;
+  try{
+    const up=await assets.upload(await shrink(file));
+    pics[day]=[...(pics[day]||[]),up.id];save(day);render();
+    say("Foto guardada en el calendario");
+  }catch(e){say("No se pudo subir la foto. Prueba con otra o inténtalo de nuevo.")}
+  $("photo").disabled=$("dphoto").disabled=false;
+};
+$("wprev").onclick=()=>{weekOff--;render()};$("wnext").onclick=()=>{weekOff++;render()};
+
+/* Wrapped */
+let slides=[],at=0;
+const top=arr=>arr.indexOf(Math.max(...arr));
+const pl=(x,s,p)=>x+" "+(x===1?s:p);
+function build(){
+  const all=entries(),y=year();
+  if(!all.length)return[{bg:"#d9141c",emo:"🫗",a:"Todavía no hay nada",b:"0",c:"Anota tu primera y vuelve.",joke:"Este Wrapped está más seco que un vaso olvidado."}];
+  const per={},mo=Array(12).fill(0),wd=Array(7).fill(0),hr=Array(24).fill(0),kd={};
+  all.forEach(e=>{const[a,b,c]=e.k.split("-").map(Number);per[e.k]=(per[e.k]||0)+1;mo[b-1]++;wd[new Date(a,b-1,c).getDay()]++;hr[Math.floor(e.m/60)]++;if(KINDS[e.c])kd[e.c]=(kd[e.c]||0)+1});
+  const best=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
+  const [,bm,bd]=best[0].split("-").map(Number);
+  const now=new Date(),end=now.getFullYear()>y?new Date(y,11,31):new Date(y,now.getMonth(),now.getDate());
+  let dry=0,maxDry=0,run=0,maxRun=0;
+  /* las rachas empiezan en la primera anotada */
+  const [fy,fm,fdd]=all[0].k.split("-").map(Number);
+  for(let d=new Date(fy,fm-1,fdd);d<=end;d.setDate(d.getDate()+1)){
+    if(per[key(d)]){run++;dry=0}else{dry++;run=0}
+    maxRun=Math.max(maxRun,run);maxDry=Math.max(maxDry,dry);
+  }
+  const fav=Object.entries(kd).sort((a,b)=>b[1]-a[1])[0];
+  const h=top(hr),n=all.length,z=all.filter(e=>e.t==="z").length;
+  const L=all.reduce((s,e)=>s+e.ml,0)/1000;
+  const num=x=>x.toLocaleString("es",{maximumFractionDigits:1});
+  const botellones=L/18.9,tina=L/150;
+  const alto=n*0.12;
+  const altoTxt=alto<1.7?"Todavía no alcanza a una persona. Ánimo, torrecita.":alto<10?"Ya es más alta que tú. Te mira por encima del hombro.":alto<30?"Como un edificio de varios pisos. Los vecinos preguntan.":alto<96?"Más alta que muchos edificios. Pide permiso al ayuntamiento.":"Más alta que la Estatua de la Libertad con pedestal y todo.";
+  const horaTitulo=h<5?"Vampiro con gas 🧛":h<11?"Desayuno de campeones 🌅":h<15?"Sin coca no hay almuerzo 🍛":h<19?"Rescate de media tarde 🛟":"Búho burbujeante 🦉";
+  const porDia=n/Math.max(1,Object.keys(per).length);
+  const nivel=n<50?["Turista de la burbuja","Pasas, saludas y sigues tu camino."]:n<150?["Fan con carnet","La nevera ya te reconoce."]:n<365?["Coquitero profesional","En el colmado te la sacan sin preguntar."]:n<700?["Leyenda del hielo","Una al día o más. El vaso con hielo te tiene miedo."]:["Accionista emocional","No tienes acciones, pero deberían darte."];
+  const S=(bg,emo,a,b,c,joke,party)=>({bg,emo,a,b,c,joke,party});
+  return[
+    S("#d9141c","🥁","Redoble de tambores…",y,"Tu año en coquitas está por destaparse","Toca para abrirlo. Cuidado, que viene con gas."),
+    S("#b50f4a","🥤","Te tomaste",n,n===1?"coquita":"coquitas",porDia>=2?"Los días que tomas, son de a "+num(porDia)+". Sin miedo al éxito.":"Cada una con su momento. Muy elegante.",true),
+    S("#17171a",z*2>n?"🖤":"❤️","El duelo del año",z*2>n?"Cero":z*2===n?"Empate":"Normal",(n-z)+" normal contra "+z+" cero",z===0?"La cero te escribió. La dejaste en visto.":z===n?"Cero azúcar, cero dudas.":z*2===n?"Ni tú sabes lo que quieres.":z*2>n?"Pero a veces vuelves con la normal. Te vimos.":"La cero sigue esperando su oportunidad."),
+    S("#5a1d12","🛁","En total bebiste",num(L)+" L",fav?"Tu envase favorito: "+KINDS[fav[0]][0].toLowerCase():"",botellones<1?"Aún no llenas un botellón de 5 galones.":tina<1?"Son "+num(botellones)+" botellones de 5 galones, pero con gas.":"Podrías llenar "+num(tina)+" bañeras. Por favor, no lo hagas."),
+    S("#0b5c73","🗼","Si apilaras una lata por cada coquita",num(alto)+" m","de torre de latas",altoTxt),
+    S("#b4480c","📅","Tu mes más burbujeante",MONTHS[top(mo)],pl(mo[top(mo)],"coquita","coquitas"),"Ese mes el hielo trabajó horas extra."),
+    S("#7a1f5c","🎉","Tu día favorito",WD[top(wd)],pl(wd[top(wd)],"coquita","coquitas")+" acumuladas",top(wd)===1?"Lunes. Se entiende perfectamente.":top(wd)===5?"Viernes, y la coquita lo sabe.":top(wd)%6===0?"Fin de semana: descanso para ti, no para la nevera.":"Un día cualquiera, hasta que llega la coquita."),
+    S("#1f4d63","⏰","Tu hora sagrada",pad(h)+":00",horaTitulo,"A esa hora nadie debería pedirte nada."),
+    S("#8c1020","🚨","Tu día récord",bd+" "+MONTHS[bm-1],pl(best[1],"coquita","coquitas")+" en un día",best[1]>=4?"¿Qué pasó ese día? Queremos el chisme completo.":"Un día intenso, pero bajo control.",true),
+    S("#1d5c3a","🔥","Tu racha más larga",pl(maxRun,"día","días"),"seguidos con coquita","Sin coquita aguantaste "+pl(maxDry,"día","días")+(maxDry>=7?". ¿Estabas bien?":maxDry>0?". Momentos difíciles.":". No la sueltas.")),
+    S("#6b2fb3","🏆","Tu título oficial de "+y,nivel[0],nivel[1],"Otorgado por el Comité Internacional de Coquitas, que acabamos de inventar.",true),
+    {bg:"#141416",party:true,card:{y,n,stats:[["Litros",num(L)],["Normal / Cero",(n-z)+" / "+z],["Mes top",MONTHS[top(mo)]],["Día favorito",WD[top(wd)]],["Hora sagrada",pad(h)+":00"],["Racha",pl(maxRun,"día","días")],["Día récord",bd+" "+MONTHS[bm-1].slice(0,3)+" ("+best[1]+")"],["Envase",fav?KINDS[fav[0]][0]:"Variado"]],titulo:nivel[0]}}
+  ];
+}
+let timer=0;
+function bubbles(){
+  $("fx").replaceChildren(...[...Array(22)].map(()=>{const i=el("i"),r=8+Math.random()*30;i.style.cssText="width:"+r+"px;height:"+r+"px;left:"+Math.random()*100+"%;animation-duration:"+(4+Math.random()*6)+"s;animation-delay:-"+Math.random()*8+"s";return i}));
+}
+function confetti(){
+  const colors=["#fff","#ffd23f","#3ddc97","#5ac8fa","#ff7ab6"];
+  $("fx").querySelectorAll("b").forEach(x=>x.remove());
+  for(let k=0;k<70;k++){const b=el("b");b.style.cssText="left:"+Math.random()*100+"%;background:"+colors[k%5]+";animation-duration:"+(2+Math.random()*2.5)+"s;animation-delay:"+Math.random()*.6+"s";b.onanimationend=()=>b.remove();$("fx").append(b)}
+}
+/* imagen vertical 9:16 para historias */
+function poster({y,n,stats,titulo}){
+  const c=document.createElement("canvas");c.width=1080;c.height=1920;
+  const x=c.getContext("2d"),F="Outfit, system-ui, sans-serif";
+  const txt=(t,px,py,size,color="#fff",w=800,max=960)=>{x.fillStyle=color;x.font=w+" "+size+"px "+F;x.fillText(t,px,py,max)};
+  const box=(bx,by,bw,bh,color)=>{x.fillStyle=color;x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,bh,36);else x.rect(bx,by,bw,bh);x.fill()};
+  x.fillStyle="#d9141c";x.fillRect(0,0,1080,1920);
+  x.strokeStyle="rgba(255,255,255,.22)";x.lineWidth=5;
+  [[950,150,70],[860,300,30],[1000,420,45],[90,560,28],[980,700,22],[110,120,36]].forEach(([a,b,rr])=>{x.beginPath();x.arc(a,b,rr,0,7);x.stroke()});
+  x.textAlign="center";
+  txt("Mis Coquitas "+y,540,150,72);
+  txt(String(n),540,500,360);
+  txt(n===1?"coquita":"coquitas",540,590,64,"#fff",600);
+  stats.forEach(([k,v],i)=>{const bx=60+(i%2)*492,by=670+Math.floor(i/2)*228;box(bx,by,468,204,"rgba(0,0,0,.24)");txt(k,bx+234,by+68,36,"rgba(255,255,255,.8)",600,420);txt(v,bx+234,by+152,66,"#fff",800,420)});
+  box(60,1610,960,220,"#fff");
+  txt("Mi título oficial",540,1682,38,"#7a5b55",600);
+  txt(titulo,540,1776,68,"#d9141c",800,900);
+  return c;
+}
+function showCard(d){
+  const c=poster(d.card),img=el("img");
+  img.alt="Resumen "+d.card.y+": "+d.card.n+" coquitas. "+d.card.stats.map(a=>a.join(": ")).join(", ")+". Título: "+d.card.titulo;
+  img.src=c.toDataURL("image/png");img.className="poster";
+  const note=el("p","Lista para tus redes","c");
+  const btn=el("button","Guardar imagen");
+  const manual="Mantén presionada la imagen para guardarla, o toma una captura.";
+  btn.onclick=async e=>{
+    e.stopPropagation();
+    if(!dl){const l=el("a");l.href=img.src;l.download="mis-coquitas-"+d.card.y+".png";l.click();note.textContent="Si no se descargó, mantén presionada la imagen.";return}
+    c.toBlob(async blob=>{
+      try{await dl.save({filename:"mis-coquitas-"+d.card.y+".png",data:blob});note.textContent="Imagen guardada"}
+      catch(err){note.textContent=err&&err.code==="declined"?"No se guardó.":manual}
+    },"image/png");
+  };
+  img.onclick=e=>e.stopPropagation();
+  $("slide").replaceChildren(img,btn,note);
+}
+function show(){
+  const d=slides[at];
+  $("w").style.background=d.bg;
+  $("prog").replaceChildren(...slides.map((_,i)=>el("i",undefined,i<=at?"on":"")));
+  cancelAnimationFrame(timer);
+  if(d.card){showCard(d);confetti();$("prev").disabled=!at;$("next").disabled=true;return}
+  const big=el("div",d.b,"big");
+  $("slide").replaceChildren(el("div",d.emo,"emo"),el("p",d.a,"a"),big,el("p",d.c,"c"),el("p",d.joke,"joke"));
+  cancelAnimationFrame(timer);
+  /* los números suben desde cero */
+  if(typeof d.b==="number"&&at>0&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const t0=performance.now();
+    const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1200));big.textContent=Math.round(d.b*p);if(p<1)timer=requestAnimationFrame(tick)};
+    big.textContent=0;timer=requestAnimationFrame(tick);
+  }
+  if(d.party)confetti();
+  $("prev").disabled=!at;$("next").disabled=at===slides.length-1;
+}
+const step=d=>{const to=Math.max(0,Math.min(slides.length-1,at+d));if(to!==at){at=to;show()}};
+const close=()=>{$("w").hidden=true;$("go").focus()};
+
+$("go").onclick=()=>{if(!ready)return;slides=build();at=0;$("w").hidden=false;bubbles();show();$("next").focus()};
+$("next").onclick=()=>step(1);$("prev").onclick=()=>step(-1);$("close").onclick=close;
+$("slide").onclick=()=>step(1);
+addEventListener("keydown",e=>{if($("w").hidden)return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);if(e.key==="Escape")close()});
+
+function local(){
+  col=null;
+  try{days=JSON.parse(localStorage.getItem("days"))||{};pics=JSON.parse(localStorage.getItem("pics"))||{}}catch(e){days={};pics={}}
+  ready=true;$("msg").textContent="Todo se guarda en este navegador.";render();
+  localPhotos().then(a=>{assets=a;$("photo").hidden=$("dphoto").hidden=false;$("pics").dataset.sig="";render()},()=>{});
+}
+paintSel();render();
+(async()=>{
+  const c=window.claude;
+  if(c)c.use("downloads").then(x=>{dl=x},()=>{});
+  const db=c&&await c.use("db"),user=c&&await c.use("user"),id=user&&await user.id();
+  if(!db||!id)return local();
+  col=db.collection("data/users/"+id);
+  c.use("assets").then(a=>{assets=a;$("photo").hidden=$("dphoto").hidden=!a},()=>{});
+  const slow=setTimeout(()=>{$("msg").textContent="Todavía no puedo leer tus datos. Espera un momento."},10000);
+  col.limit(1000).onSnapshot(s=>{
+    if(!ready&&s.metadata.fromCache)return;
+    const next={},np={};s.docs.forEach(d=>{next[d.id]=[...(d.data().l||[])];np[d.id]=[...(d.data().f||[])]});
+    Object.keys(dirty).forEach(k=>{if(dirty[k]){next[k]=days[k];np[k]=pics[k]}});
+    pics=np;
+    days=next;
+    if(!ready){ready=true;clearTimeout(slow);$("msg").textContent="Todo listo"}
+    render();
+  },()=>{clearTimeout(slow);ready=false;$("add").disabled=true;$("msg").textContent="No se pudieron cargar tus datos. Recarga la página."});
+})();
+setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
